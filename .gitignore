@@ -1,0 +1,18 @@
+# npm
+/node_modules
+npm-debug.log*
+
+# next.js
+/.next/
+/out/
+
+# misc
+.DS_Store
+
+# env files
+.env*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
