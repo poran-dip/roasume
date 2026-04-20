@@ -1,1 +1,154 @@
 @import "tailwindcss";
+
+@theme {
+  --color-cream: #f5f0e8;
+  --color-ink: #0f0f0f;
+  --color-ember: #e84b2a;
+  --color-ember-light: #ff6b4a;
+  --color-ember-dim: #8b2e1a;
+  --color-coal: #1a1a1a;
+  --color-ash: #2a2a2a;
+  --color-smoke: #3d3d3d;
+  --color-mist: #888888;
+  --color-paper: #f9f6f1;
+
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "Fira Code", monospace;
+
+  --animate-fade-up: fadeUp 0.5s ease forwards;
+  --animate-score-fill: scoreFill 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --animate-shimmer: shimmer 1.5s infinite;
+  --animate-pulse-ember: pulseEmber 2s ease-in-out infinite;
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scoreFill {
+    from {
+      width: 0%;
+    }
+    to {
+      width: var(--target-width);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes pulseEmber {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-coal);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-smoke);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ember);
+}
+
+.score-bar-fill {
+  animation: var(--animate-score-fill);
+  width: 0%;
+}
+
+.fade-up {
+  opacity: 0;
+  animation: var(--animate-fade-up);
+}
+
+.upload-zone {
+  border: 2px dashed var(--color-smoke);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.upload-zone:hover,
+.upload-zone.dragging {
+  border-color: var(--color-ember);
+  background: color-mix(in srgb, var(--color-ember) 4%, transparent);
+}
+
+.badge-strong {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.badge-adequate {
+  background: rgba(234, 179, 8, 0.15);
+  color: #facc15;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+.badge-weak {
+  background: rgba(249, 115, 22, 0.15);
+  color: #fb923c;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+.badge-missing {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-coal) 25%,
+    var(--color-ash) 50%,
+    var(--color-coal) 75%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+  border-radius: inherit;
+}
