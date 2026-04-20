@@ -303,9 +303,7 @@ export default function ResultsPage() {
         </button>
         <div className="flex items-center gap-2">
           <span className="text-lg">🔥</span>
-          <span className="font-display font-bold text-ink">
-            Roasumé
-          </span>
+          <span className="font-display font-bold text-ink">Roasumé</span>
         </div>
         <button
           type="button"

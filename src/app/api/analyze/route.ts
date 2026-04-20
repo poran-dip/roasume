@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { CanvasFactory } from "pdf-parse/worker";
 import { PDFParse } from "pdf-parse";
 import { analyzeResume } from "@/lib/gemini";
 
@@ -38,7 +39,7 @@ export async function POST(request: NextRequest) {
 
     let extractedText: string;
     try {
-      const pdfData = new PDFParse({ data: buffer });
+      const pdfData = new PDFParse({ data: buffer, CanvasFactory });
       const result = await pdfData.getText();
       extractedText = result.text;
 
